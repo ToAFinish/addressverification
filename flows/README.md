@@ -1,12 +1,12 @@
 # INSTRUCTIONS FOR VERIFICATION FLOWS
-## INCLUDING SAVING AND NON-SAVING VERSIONS
+## INCLUDING SAVING, NON-SAVING and VERIFYING-THEN-SAVING VERSIONS
 
 In order to use this flow, you will need to set up one ore more Lightning components.
 
-1. Make sure you are on version 5.0 or later. If not, email support@toafinish.com with your org id and ask for an update.
-2. Create the appropriate Lightning components:
+1. Create the appropriate Lightning components:
 	1. If you want to set up a flow that verifies existing records, create the <b>naviagteFlow</b>, <b>FlowFooter</b>, and <b>UpdateAddressFromFlow</b> Lightning Components using the files in the "Saving" folder
 	2. If you want to set up a flow that verifies an address without saving records, create the <b>VerifyAnAddress</b> Lightning Component using the files in the "No_Saving" folder
+	3. If you want to set up a flow that verifies an address without saving records, and then allows you to optionally save the record create the Lightning Components using the files in the "verify_then_save" folder
 3. Build a new Flow - or edit an existing one
 	1. Drag a "Screen" element from the palette
         2. Give it a label name like "Open Verification Component"
@@ -28,7 +28,7 @@ In order to use this flow, you will need to set up one ore more Lightning compon
 	11. Activate the Flow if it is a new flow
 4.  To run the flow:
 	1. For the saving version, create a new URL button on the object you want to run it from, with a URL something like this (depending on what name you gave it): /flow/Verify?Id={!Account.Id}&retURL={!Account.Id}
-	2. You can Run the non-saving flow using the "Run" button on the flow, or to run it later, you can use a URL such as this one: "/flow/smartystreets/Address_Verification_Plugin", you will find the Url when you will save a flow.
+	2. You can Run the non-saving (or verify-then-save) flow using the "Run" button on the flow, or to run it later, you can use a URL such as this one: "/flow/smartystreets/Address_Verification_Plugin", you will find the Url when you will save a flow.
 
 > NOTE: To run from Lighting, make sure you have the "Enable Lightning runtime for flows" in the "Process Automation Settings" in Setup.
 
