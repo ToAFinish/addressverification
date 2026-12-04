@@ -192,7 +192,7 @@
         </aura:if>
         <!-- FOOTER SECTION -->
 
-        <smartystreets:FlowFooter availableActions="{!v.availableActions}" navigateFlowEvent="{!c.handleNavigate}" readyToMove="{!v.readyToMove}" recordId="{!v.objectName}"/>
+        <c:FlowFooter availableActions="{!v.availableActions}" navigateFlowEvent="{!c.handleNavigate}" readyToMove="{!v.readyToMove}" recordId="{!v.objectName}"/>
     </aura:if>
     <aura:if isTrue="{!v.DoneProcess}">
         <div style="margin-top:15px;padding-bottom:15px;text-align:center;font-size:15px;font-weight:bold;">The Address is Successfully Updated,Please Close the window.</div>
