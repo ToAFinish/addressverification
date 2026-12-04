@@ -251,7 +251,7 @@
          component.set('v.doingProcess','false');
          document.getElementById("ErrorboxMain").style.display='none';
     },
-    asitis:function(component,event,helper){ 
+    /*asitis:function(component,event,helper){ 
         component.set('v.doingProcess','false');
         // THIS WILL CHECK AND RESUBMIT WITH REVERIFY METHOD      
         var verifiedIndex=component.get('v.verifiedindex');
@@ -264,7 +264,33 @@
         }else{                     
             document.getElementById('verifyagain').click();
         }
-    },
+    },*/
+	asitis: function(component, event, helper) {
+
+		component.set('v.doingProcess', 'false');
+
+		var verifiedIndex = component.get('v.verifiedindex');
+
+		helper.updateVerificationStatus(
+			component,
+			verifiedIndex,
+			'Used as Entered',
+			'User selected Use as it is.',
+			''
+		);
+
+		var noOfaddress = component.get('v.TotalAddress');
+
+		verifiedIndex = parseInt(verifiedIndex) + 1;
+
+		component.set('v.verifiedindex', verifiedIndex);
+
+		if (verifiedIndex < noOfaddress) {
+			helper.getpostal(component, event, helper);
+		} else {
+			document.getElementById('verifyagain').click();
+		}
+	},
     // finalVerify:function(component,event,helper){   
       
     //     var action = component.get("c.getverified");
