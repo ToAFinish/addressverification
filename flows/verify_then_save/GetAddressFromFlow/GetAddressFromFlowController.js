@@ -8,13 +8,9 @@
         }
     },
     doInit : function(component, event, helper) {      
-      //  helper.objectName(component);  
-      console.log('Object Name ',component.get("v.objectName"));  
-        var objectName = component.get("v.objectName");
-
-		console.log('Object Name:', objectName);
-        var action = component.get("c.getallAddressRowWise");
-        action.setParams({ recordId : objectName });
+      //  helper.objectName(component);      
+        var action = component.get("c.getAllAddrForObjectName");
+        action.setParams({ objectName : component.get("v.objectName") });
         action.setCallback(this, function(response) {
             var state = response.getState();
             if (state === "SUCCESS") {                            
@@ -221,7 +217,7 @@
         }   
         var noOfaddress=component.get('v.TotalAddress');
         // THIS METHOD WILL RUN FOR ONCE AND THEN WILL BE STOPPED 
-        
+        console.log(verifiedIndex);
         if(verifiedIndex<noOfaddress){  
             helper.getpostal(component,event,helper);         
         }else{
@@ -251,46 +247,34 @@
          component.set('v.doingProcess','false');
          document.getElementById("ErrorboxMain").style.display='none';
     },
-    /*asitis:function(component,event,helper){ 
-        component.set('v.doingProcess','false');
-        // THIS WILL CHECK AND RESUBMIT WITH REVERIFY METHOD      
-        var verifiedIndex=component.get('v.verifiedindex');
-        var noOfaddress=component.get('v.TotalAddress');
-        verifiedIndex=parseInt(verifiedIndex)+1;
-        component.set('v.verifiedindex',verifiedIndex);
-        
-        if(verifiedIndex<noOfaddress){
-            helper.getpostal(component,event,helper);
-        }else{                     
-            document.getElementById('verifyagain').click();
-        }
-    },*/
-	asitis: function(component, event, helper) {
+    
+asitis: function(component, event, helper) {
 
-		component.set('v.doingProcess', 'false');
+    component.set('v.doingProcess', 'false');
 
-		var verifiedIndex = component.get('v.verifiedindex');
+    var verifiedIndex = component.get('v.verifiedindex');
 
-		helper.updateVerificationStatus(
-			component,
-			verifiedIndex,
-			'Used as Entered',
-			'User selected Use as it is.',
-			''
-		);
+    helper.updateVerificationStatus(
+        component,
+        verifiedIndex,
+        'Used as Entered',
+        'User selected Use as it is.',
+        ''
+    );
 
-		var noOfaddress = component.get('v.TotalAddress');
+    var noOfaddress = component.get('v.TotalAddress');
 
-		verifiedIndex = parseInt(verifiedIndex) + 1;
+    verifiedIndex = parseInt(verifiedIndex) + 1;
 
-		component.set('v.verifiedindex', verifiedIndex);
+    component.set('v.verifiedindex', verifiedIndex);
 
-		if (verifiedIndex < noOfaddress) {
-			helper.getpostal(component, event, helper);
-		} else {
-			document.getElementById('verifyagain').click();
-		}
-	},
+    if (verifiedIndex < noOfaddress) {
+        helper.getpostal(component, event, helper);
+    } else {
+        document.getElementById('verifyagain').click();
+    }
+},
+
     // finalVerify:function(component,event,helper){   
       
     //     var action = component.get("c.getverified");
