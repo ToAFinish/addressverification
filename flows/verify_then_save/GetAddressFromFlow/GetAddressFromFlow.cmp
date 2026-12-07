@@ -16,6 +16,7 @@
     <aura:attribute name="autocompleteEntries" type="boolean" default="false"/>
     <aura:attribute name="search" type="string" />
     <aura:attribute name="searchtext" type="string" />
+    <aura:attribute name="showUseAsIs" type="Boolean" default="true"/>
 
     <!-- <aura:handler name="change" value="{!v.AddressString}" action="{!c.addressChange}" /> -->
     <aura:attribute name="AddressString" type="string" access="public" />
@@ -53,7 +54,7 @@
                                                     <ul class="slds-dropdown__list" role="menu" aria-label="Show More"> 
                                                         <!-- CREATE THE DROPDOWN WITH THE SUGGESTIONS-->
                                                         <aura:iteration items="{!v.addresses}" var="val" indexVar="index" >
-                                                           <!-- <li class="slds-dropdown__item" role="presentation" id="{!index}">
+                                                            <!-- <li class="slds-dropdown__item" role="presentation" id="{!index}">
                                                                 <span class="slds-truncate accolor" onclick="{!c.callSuggestion}" title="{!val.text}" id="{!index}">{!val.text}</span>
                                                             </li> -->
                                                             
@@ -65,7 +66,6 @@
                                                                     <aura:unescapedHtml value="{!val.text}"/>
                                                                 </span>
                                                             </li>
-                                                            
                                                         </aura:iteration>                 
                                                     </ul>
                                                 </div>
@@ -120,30 +120,31 @@
                                         </div>
                                     </td>
                                 </tr>
-								<tr>
-									<td style="padding-top:8px;">
+                                
+<tr>
+    <td style="padding-top:8px;">
 
-										<div>
-											<b>Verification Status:</b>
-											<span>{!val.verificationStatus}</span>
-										</div>
+        <div>
+            <b>Verification Status:</b>
+            <span>{!val.verificationStatus}</span>
+        </div>
 
-										<aura:if isTrue="{!not(empty(val.verificationReturnCode))}">
-											<div style="font-size:12px;color:#555;">
-												Smarty Return Code:
-												{!val.verificationReturnCode}
-											</div>
-										</aura:if>
+        <aura:if isTrue="{!not(empty(val.verificationReturnCode))}">
+            <div style="font-size:12px;color:#555;">
+                Smarty Return Code:
+                {!val.verificationReturnCode}
+            </div>
+        </aura:if>
 
-										<aura:if isTrue="{!not(empty(val.verificationMessage))}">
-											<div style="font-size:12px;color:#555;">
-												{!val.verificationMessage}
-											</div>
-										</aura:if>
+        <aura:if isTrue="{!not(empty(val.verificationMessage))}">
+            <div style="font-size:12px;color:#555;">
+                {!val.verificationMessage}
+            </div>
+        </aura:if>
 
-									</td>
-								</tr>
-								
+    </td>
+</tr>
+
                             </table>
                         </td>                            
                     </aura:iteration>
@@ -168,7 +169,13 @@
                             </div>                                                   
                             <div class="slds-modal__footer">
                                 <button class="slds-button slds-button--neutral" onclick="{!c.goback}">Go Back</button>
-                                <button class="slds-button slds-button--brand" id="usi" onclick="{!c.asitis}">Use as it is</button>
+                                <aura:if isTrue="{!v.showUseAsIs}">
+                                    <button class="slds-button slds-button--brand"
+                                            id="usi"
+                                            onclick="{!c.asitis}">
+                                        Use as it is
+                                    </button>
+								</aura:if>
                             </div>
                         </div>
                     </div>
@@ -192,7 +199,7 @@
         </aura:if>
         <!-- FOOTER SECTION -->
 
-        <c:FlowFooter availableActions="{!v.availableActions}" navigateFlowEvent="{!c.handleNavigate}" readyToMove="{!v.readyToMove}" recordId="{!v.objectName}"/>
+        <smartystreets:FlowFooter availableActions="{!v.availableActions}" navigateFlowEvent="{!c.handleNavigate}" readyToMove="{!v.readyToMove}" recordId="{!v.objectName}"/>
     </aura:if>
     <aura:if isTrue="{!v.DoneProcess}">
         <div style="margin-top:15px;padding-bottom:15px;text-align:center;font-size:15px;font-weight:bold;">The Address is Successfully Updated,Please Close the window.</div>
