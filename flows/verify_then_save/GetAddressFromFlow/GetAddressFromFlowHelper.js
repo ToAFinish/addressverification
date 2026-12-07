@@ -81,6 +81,72 @@
             }
         }        
     },
+// UPDATE THE STATUS OF THE CORRESPONDING ADDRESS
+
+	updateVerificationStatus: function(
+		component, index, status, message, returnCode
+	) {
+
+		var addresses = component.get('v.sObjaddresses');
+
+		for (var i = 0; i < addresses.length; i++) {
+
+			var oneRow = addresses[i].oneRow;
+
+			for (var j = 0; j < oneRow.length; j++) {
+
+				var currentIndex = oneRow[j].Index;
+
+				var streetEl = document.getElementById('s' + currentIndex);
+				var street2El = document.getElementById('s2' + currentIndex);
+				var cityEl = document.getElementById('city' + currentIndex);
+				var stateEl = document.getElementById('state' + currentIndex);
+				var zipEl = document.getElementById('zip' + currentIndex);
+				var countryEl = document.getElementById('country' + currentIndex);
+				var needEl = document.getElementById('need' + currentIndex);
+
+				if (streetEl) {
+					oneRow[j].streetvalue = streetEl.value;
+				}
+
+				if (street2El) {
+					oneRow[j].street2value = street2El.value;
+				}
+
+				if (cityEl) {
+					oneRow[j].cityvalue = cityEl.value;
+				}
+
+				if (stateEl) {
+					oneRow[j].statevalue = stateEl.value;
+				}
+
+				if (zipEl) {
+					oneRow[j].postalcodevalue = zipEl.value;
+				}
+
+				if (countryEl) {
+					oneRow[j].countryvalue = countryEl.value;
+				}
+
+				if (needEl) {
+					oneRow[j].IsSelectedToVerify = needEl.checked;
+				}
+
+				// UPDATE STATUS ONLY FOR THE CURRENT ADDRESS
+				if (String(currentIndex) === String(index)) {
+
+					oneRow[j].verificationStatus = status;
+					oneRow[j].verificationMessage = message;
+					oneRow[j].verificationReturnCode = returnCode;
+				}
+			}
+		}
+
+		// RERENDER WITH ALL CURRENT ADDRESS VALUES PRESERVED
+		component.set('v.sObjaddresses', addresses);
+	},
+
 
 	getpostal : function(component, event, helper) {
 
@@ -148,7 +214,7 @@
 		var stopIfNotConfirmed = false;
 
 		var currentAddress = null;
-		console.log('$$addresses.lengthh ',addresses.length);
+		console.log('$$addresses.length ',addresses.length);
 		if (addresses && addresses.length > 0) {
 
 			for (var i = 0; i < addresses.length; i++) {
@@ -230,15 +296,36 @@
 				// CHECK VERIFICATION RESULT
 				// ==========================================
 
-				var isConfirmed =
-					returnCode.indexOf('Confirmed') === 0;
-
+			   // ==========================================
+				// CHECK VERIFICATION RESULT
+				// ==========================================
+				
+				var normalizedReturnCode = (returnCode || '').trim();
+				
+				var isConfirmed = normalizedReturnCode === 'Confirmed';
+				
+				var isConfirmedWithAdditionalInfo =
+					normalizedReturnCode.indexOf('Confirmed -') === 0;
+				
 				var showUseAsIs = true;
-
-				if (!isConfirmed &&
-					(autopopulateOff || stopIfNotConfirmed)) {
-
-					showUseAsIs = false;
+				
+				if (isConfirmed) {
+					// Exact Confirmed - always accepted
+					showUseAsIs = true;
+				
+				} else if (isConfirmedWithAdditionalInfo) {
+					// Any Confirmed response with additional information:
+					// Consider ONLY StopIfNotConfirmed
+					if (stopIfNotConfirmed) {
+						showUseAsIs = false;
+					}
+				
+				} else {
+					// All other return codes:
+					// Consider both configuration settings
+					if (autopopulateOff || stopIfNotConfirmed) {
+						showUseAsIs = false;
+					}
 				}
 
 				// Store visibility for this address
@@ -255,7 +342,7 @@
 				// SUCCESSFUL VERIFICATION
 				// ==========================================
 
-				if (result && result.Success && isConfirmed) {
+				if (result && result.Success && (isConfirmed || (isConfirmedWithAdditionalInfo && !stopIfNotConfirmed) )) {
 
 					if (postalCode !== '') {
 						document.getElementById('zip' + index).value =
@@ -396,388 +483,6 @@
 
 		$A.enqueueAction(action);
 	},
-
-// UPDATE THE STATUS OF THE CORRESPONDING ADDRESS
-
-updateVerificationStatus: function(
-    component, index, status, message, returnCode
-) {
-
-    var addresses = component.get('v.sObjaddresses');
-
-    for (var i = 0; i < addresses.length; i++) {
-
-        var oneRow = addresses[i].oneRow;
-
-        for (var j = 0; j < oneRow.length; j++) {
-
-            var currentIndex = oneRow[j].Index;
-
-            var streetEl = document.getElementById('s' + currentIndex);
-            var street2El = document.getElementById('s2' + currentIndex);
-            var cityEl = document.getElementById('city' + currentIndex);
-            var stateEl = document.getElementById('state' + currentIndex);
-            var zipEl = document.getElementById('zip' + currentIndex);
-            var countryEl = document.getElementById('country' + currentIndex);
-            var needEl = document.getElementById('need' + currentIndex);
-
-            if (streetEl) {
-                oneRow[j].streetvalue = streetEl.value;
-            }
-
-            if (street2El) {
-                oneRow[j].street2value = street2El.value;
-            }
-
-            if (cityEl) {
-                oneRow[j].cityvalue = cityEl.value;
-            }
-
-            if (stateEl) {
-                oneRow[j].statevalue = stateEl.value;
-            }
-
-            if (zipEl) {
-                oneRow[j].postalcodevalue = zipEl.value;
-            }
-
-            if (countryEl) {
-                oneRow[j].countryvalue = countryEl.value;
-            }
-
-            if (needEl) {
-                oneRow[j].IsSelectedToVerify = needEl.checked;
-            }
-
-            // UPDATE STATUS ONLY FOR THE CURRENT ADDRESS
-            if (String(currentIndex) === String(index)) {
-
-                oneRow[j].verificationStatus = status;
-                oneRow[j].verificationMessage = message;
-                oneRow[j].verificationReturnCode = returnCode;
-            }
-        }
-    }
-
-    // RERENDER WITH ALL CURRENT ADDRESS VALUES PRESERVED
-    component.set('v.sObjaddresses', addresses);
-},
-
-
-getpostal : function(component, event, helper) {
-
-    console.log('getpostal');
-
-    var index = component.get("v.verifiedindex");
-
-    var city = document.getElementById('city' + index).value;
-    var state = document.getElementById('state' + index).value;
-    var street = document.getElementById('s' + index).value;
-    var country = document.getElementById('country' + index).value;
-    var zip = document.getElementById('zip' + index).value;
-
-    var street2 = '';
-    var street2El = document.getElementById('s2' + index);
-
-    if (street2El) {
-        street2 = street2El.value;
-    }
-
-    var isVerificationNeeded =
-        document.getElementById('need' + index).checked;
-
-    component.set('v.showUseAsIs', true);
-
-    // DO NOT VERIFY
-    if (isVerificationNeeded) {
-
-        helper.updateVerificationStatus(
-            component,
-            index,
-            'Not Verified',
-            'Verification was skipped by the user.',
-            ''
-        );
-
-        component.set('v.verifiedindex', parseInt(index, 10) + 1);
-
-        $A.enqueueAction(component.get('c.reverify'));
-
-        return;
-    }
-
-    var isblank =
-        (city !== '' || state !== '' || street !== '')
-        ? 'false' : 'true';
-
-    var el = document.getElementById('s' + index);
-    var _y = 0;
-
-    try {
-        while (el && !isNaN(el.offsetLeft) && !isNaN(el.offsetTop)) {
-            _y += el.offsetTop - el.scrollTop;
-            el = el.offsetParent;
-        }
-    } catch(e) {}
-
-    // ==========================================
-    // GET CONFIGURATION FROM sObjaddresses
-    // ==========================================
-
-    var addresses = component.get('v.sObjaddresses');
-
-    var autopopulateOff = false;
-    var stopIfNotConfirmed = false;
-
-    var currentAddress = null;
-	console.log('$$addresses.length ',addresses.length);
-    if (addresses && addresses.length > 0) {
-
-        for (var i = 0; i < addresses.length; i++) {
-
-            var rows = addresses[i].oneRow;
-
-            if (rows) {
-
-                for (var j = 0; j < rows.length; j++) {
-
-                    if (String(rows[j].Index) === String(index)) {
-
-                        currentAddress = rows[j];
-
-                        autopopulateOff =
-                            currentAddress.AutopopulateCreationofBadAddressOff === true;
-
-                        stopIfNotConfirmed =
-                            currentAddress.StopIfNotConfirmed === true;
-
-                        break;
-                    }
-                }
-            }
-
-            if (currentAddress) {
-                break;
-            }
-        }
-    }
-
-    console.log('Current Address Configuration:', currentAddress);
-    console.log('AutopopulateCreationofBadAddressOff:', autopopulateOff);
-    console.log('StopIfNotConfirmed:', stopIfNotConfirmed);
-
-    // ==========================================
-    // CALL APEX
-    // ==========================================
-
-    var action = component.get("c.getTheAddress");
-
-    action.setParams({
-        street: street,
-        street2: street2,
-        city: city,
-        state: state,
-        country: country,
-        zip: zip
-    });
-
-    action.setCallback(this, function(response) {
-
-        console.log('Response State:', response.getState());
-
-        if (response.getState() === "SUCCESS") {
-
-            // Smarty returns a SINGLE OBJECT
-            var result = response.getReturnValue();
-
-            console.log('Smarty Complete Result:', result);
-
-            var returnCode = '';
-            var postalCode = '';
-            var errorMessage = '';
-
-            if (result && result.matchAddress) {
-
-                returnCode = result.matchAddress.ReturnCode || '';
-                postalCode = result.matchAddress.postalcode || '';
-            }
-
-            if (result && result.errorMessages &&
-                result.errorMessages.length > 0) {
-
-                errorMessage = result.errorMessages.join('; ');
-            }
-
-            // ==========================================
-            // CHECK VERIFICATION RESULT
-            // ==========================================
-
-            var isConfirmed =
-                returnCode.indexOf('Confirmed') === 0;
-
-            var showUseAsIs = true;
-
-            if (!isConfirmed &&
-                (autopopulateOff || stopIfNotConfirmed)) {
-
-                showUseAsIs = false;
-            }
-
-            // Store visibility for this address
-            helper.updateAddressActionVisibility(
-                component,
-                index,
-                showUseAsIs
-            );
-
-            console.log('Return Code:', returnCode);
-            console.log('Show Use As Is:', showUseAsIs);
-
-            // ==========================================
-            // SUCCESSFUL VERIFICATION
-            // ==========================================
-
-            if (result && result.Success && isConfirmed) {
-
-                if (postalCode !== '') {
-                    document.getElementById('zip' + index).value =
-                        postalCode;
-                }
-
-                helper.updateVerificationStatus(
-                    component,
-                    index,
-                    'Verified',
-                    returnCode,
-                    returnCode
-                );
-
-                component.set(
-                    'v.verifiedindex',
-                    parseInt(index, 10) + 1
-                );
-
-                component.set('v.showUseAsIs', true);
-
-                document.getElementById('verifyagain').click();
-
-                return;
-            }
-
-            // ==========================================
-            // FAILURE - USE AS IT IS NOT ALLOWED
-            // ==========================================
-
-            if (!showUseAsIs) {
-
-                helper.updateVerificationStatus(
-                    component,
-                    index,
-                    'Verification Failed',
-                    returnCode || errorMessage ||
-                    'Address verification failed.',
-                    returnCode
-                );
-
-                document.getElementById('ErrorboxMain').style.display = '';
-
-                document.getElementById('Errorbox').style.paddingTop =
-                    (_y - 20) + 'px';
-
-                if ((parseInt(index, 10) + 1) % 2 === 0) {
-
-                    document.getElementById('Errorbox').style.cssFloat = 'Right';
-                    document.getElementById('Errorbox').style.marginLeft = '0px';
-                    document.getElementById('Errorbox').style.marginRight = '33px';
-
-                } else {
-
-                    document.getElementById('Errorbox').style.cssFloat = 'Left';
-                    document.getElementById('Errorbox').style.marginLeft = '33px';
-                    document.getElementById('Errorbox').style.marginRight = '0px';
-                }
-
-                document.getElementById('theMessage').innerHTML =
-                    street + ' ' + street2 + ' ' + city + ' ' + state;
-
-                document.getElementById('ErrorboxHeader').innerHTML =
-                    'ADDRESS VERIFICATION FAILED';
-
-                component.set('v.doingProcess', false);
-
-                return;
-            }
-
-            // ==========================================
-            // NORMAL FAILURE - BOTH BUTTONS
-            // ==========================================
-
-            helper.updateVerificationStatus(
-                component,
-                index,
-                'Verification Failed',
-                returnCode || errorMessage ||
-                'Address verification failed.',
-                returnCode
-            );
-
-            document.getElementById('ErrorboxMain').style.display = '';
-
-            document.getElementById('Errorbox').style.paddingTop =
-                (_y - 20) + 'px';
-
-            if ((parseInt(index, 10) + 1) % 2 === 0) {
-
-                document.getElementById('Errorbox').style.cssFloat = 'Right';
-                document.getElementById('Errorbox').style.marginLeft = '0px';
-                document.getElementById('Errorbox').style.marginRight = '33px';
-
-            } else {
-
-                document.getElementById('Errorbox').style.cssFloat = 'Left';
-                document.getElementById('Errorbox').style.marginLeft = '33px';
-                document.getElementById('Errorbox').style.marginRight = '0px';
-            }
-
-            document.getElementById('theMessage').innerHTML =
-                street + ' ' + street2 + ' ' + city + ' ' + state;
-
-            document.getElementById('ErrorboxHeader').innerHTML =
-                isblank === 'false'
-                ? 'ADDRESS VERIFICATION FAILED'
-                : 'YOU DID NOT ENTER ENOUGH INFORMATION';
-
-            if (errorMessage) {
-                console.log('Smarty error:', errorMessage);
-            }
-
-            component.set('v.doingProcess', false);
-
-        } else {
-
-            var errors = response.getError();
-            var message = 'Unable to verify address.';
-
-            if (errors && errors.length > 0 && errors[0].message) {
-                message = errors[0].message;
-            }
-
-            helper.updateVerificationStatus(
-                component,
-                index,
-                'Verification Failed',
-                message,
-                ''
-            );
-
-            console.log(message);
-
-            component.set('v.doingProcess', false);
-        }
-    });
-
-    $A.enqueueAction(action);
-},
 
 
     saveAddressAfterSucess : function(component, event, helper) { 
