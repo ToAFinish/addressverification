@@ -63,7 +63,7 @@ public class UpdateAddressFromFlowController{
         String objectName = rId.getSObjectType().getDescribe().getName();    
         SmartyStreets.AddressUpdateService.UpdateAddress_v2(objectName,string.valueof(rid));        
     }
-	@AuraEnabled
+  @AuraEnabled
     public static smartystreets.AutoComplete.theResult getTheAddress(string street,string street2,string city,string state,string country,string zip){
          return smartystreets.AutoComplete.getTheAddress(street,street2,city,state,country,zip);
     }
