@@ -4,9 +4,32 @@
 .THIS .achide{
     display: none !important;
 }
-.THIS .dropDownCss0{
-    margin-left: -9.9rem !important;
-} 
+
 .THIS .dropDownCss1{
     margin-left: 37.2rem !important;
+}
+
+.THIS .streetAutocompleteContainer {
+    position: relative;
+    width: 100%;
+}
+
+.THIS .streetAutocompleteContainer .slds-dropdown-trigger {
+    position: static;
+    width: 100%;
+}
+
+.THIS .streetAutocompleteContainer .dropDownCss0 {
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    right: auto !important;
+    margin-left: 0 !important;
+    margin-top: 0 !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    transform: none !important;
+    z-index: 9999 !important;
 }
