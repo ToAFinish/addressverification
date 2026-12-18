@@ -5,11 +5,7 @@ public class UpdateAddressFromFlowController{
         System.debug('$$recordId '+recordId);
         return SmartyStreets.AutoComplete.getallAddressRowWise(recordid);
     } 
-  /*  @AuraEnabled
-    public static list<SmartyStreets.AutoComplete.allAddress> getAllAddrForObjectName (string objectName){
-        return SmartyStreets.AutoComplete.getAllAddrForObjectName(objectName);
-    } 
-*/
+
     @AuraEnabled
     public static List <SmartyStreets.AutoComplete.addresses>  getaddresses(string prefix){
         return SmartyStreets.AutoComplete.getaddresses(prefix);
