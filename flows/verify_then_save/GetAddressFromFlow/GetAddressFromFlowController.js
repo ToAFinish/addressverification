@@ -8,13 +8,8 @@
         }
     },
     doInit : function(component, event, helper) {      
-      //  helper.objectName(component);  
-      console.log('Object Name ',component.get("v.objectName"));  
-        var objectName = component.get("v.objectName");
-
-		console.log('Object Name:', objectName);
         var action = component.get("c.getallAddressRowWise");
-        action.setParams({ recordId : objectName });
+        action.setParams({ recordId : component.get("v.objectName") });
         action.setCallback(this, function(response) {
             var state = response.getState();
             if (state === "SUCCESS") {                            
@@ -61,6 +56,7 @@
     },
     
     getselected : function(component, event, helper) {
+        
         let addresse=event.getParam('theAddress');
         console.log(JSON.stringify(addresse));
         component.set("v.autocompleteEntries",false);
@@ -74,7 +70,6 @@
         document.getElementById('zip'+index).value=addresse.zipcode;
         
         //HIDE THE DROPDOWN OPTION AFTER SELECTED
-        //document.getElementById('street'+index).style.display='none';
         var dropdownDiv=document.getElementById('streetDropdown');
         dropdownDiv.classList.remove("acshow");
         dropdownDiv.classList.add("achide");
@@ -102,6 +97,18 @@
             console.log('******** PAID SUGGESTION SELECTED ');
             console.log(JSON.stringify(allAddresses));
         }
+        
+        // Start verification from the selected address
+        var selectedIndex = parseInt(index, 10);
+        
+        if (!isNaN(selectedIndex)) {
+            component.set("v.verifiedindex", selectedIndex);
+        }
+        
+        // Invoke handleVerify through Aura
+         
+        var verifyAction = component.get("c.handleVerify");
+        $A.enqueueAction(verifyAction);
 	},
     
     callSuggestion: function(component, event, helper){
@@ -156,11 +163,21 @@
         //CLEAR THE ADDRESS OPTINS 
         var allValues=[];
         component.set('v.addresses',allValues);
+        // Start verification from the selected address
+        var selectedIndex = parseInt(index, 10);
+        
+        if (!isNaN(selectedIndex)) {
+            component.set("v.verifiedindex", selectedIndex);
+        }
+        console.log('callSuggestion');
+        console.log(addresses[event.target.id].zipcode);
+        // Invoke handleVerify through Aura
+        var verifyAction = component.get("c.handleVerify");
+        $A.enqueueAction(verifyAction);
     },
     
     address: function(component, event, helper){
         console.log('**** inside Address JS');
-        
         if (event.keyCode === 13) {
             event.preventDefault(); 
             var liIndex=component.get("v.liIndex");
@@ -211,7 +228,7 @@
     },
     
     handleVerify: function(component, event, helper){
-        
+        console.log('handleVerify')
         component.set('v.doingProcess','true');
         var verifiedIndex=component.get('v.verifiedindex');
         
@@ -221,7 +238,7 @@
         }   
         var noOfaddress=component.get('v.TotalAddress');
         // THIS METHOD WILL RUN FOR ONCE AND THEN WILL BE STOPPED 
-        
+        console.log(verifiedIndex);
         if(verifiedIndex<noOfaddress){  
             helper.getpostal(component,event,helper);         
         }else{
@@ -251,62 +268,34 @@
          component.set('v.doingProcess','false');
          document.getElementById("ErrorboxMain").style.display='none';
     },
-    /*asitis:function(component,event,helper){ 
-        component.set('v.doingProcess','false');
-        // THIS WILL CHECK AND RESUBMIT WITH REVERIFY METHOD      
-        var verifiedIndex=component.get('v.verifiedindex');
-        var noOfaddress=component.get('v.TotalAddress');
-        verifiedIndex=parseInt(verifiedIndex)+1;
-        component.set('v.verifiedindex',verifiedIndex);
-        
-        if(verifiedIndex<noOfaddress){
-            helper.getpostal(component,event,helper);
-        }else{                     
-            document.getElementById('verifyagain').click();
-        }
-    },*/
-	asitis: function(component, event, helper) {
+    
+asitis: function(component, event, helper) {
 
-		component.set('v.doingProcess', 'false');
+    component.set('v.doingProcess', 'false');
 
-		var verifiedIndex = component.get('v.verifiedindex');
+    var verifiedIndex = component.get('v.verifiedindex');
 
-		helper.updateVerificationStatus(
-			component,
-			verifiedIndex,
-			'Used as Entered',
-			'User selected Use as it is.',
-			''
-		);
+    helper.updateVerificationStatus(
+        component,
+        verifiedIndex,
+        'Used as Entered',
+        'User selected Use as it is.',
+        ''
+    );
 
-		var noOfaddress = component.get('v.TotalAddress');
+    var noOfaddress = component.get('v.TotalAddress');
 
-		verifiedIndex = parseInt(verifiedIndex) + 1;
+    verifiedIndex = parseInt(verifiedIndex) + 1;
 
-		component.set('v.verifiedindex', verifiedIndex);
+    component.set('v.verifiedindex', verifiedIndex);
 
-		if (verifiedIndex < noOfaddress) {
-			helper.getpostal(component, event, helper);
-		} else {
-			document.getElementById('verifyagain').click();
-		}
-	},
-    // finalVerify:function(component,event,helper){   
-      
-    //     var action = component.get("c.getverified");
-    //     action.setParams({ recordid : component.get("v.recordId") });
-    //     action.setCallback(this, function(response) {
-    //         var state = response.getState();
-    //         if (state === "SUCCESS") {                            
-    //            component.set('v.readyToMove','true');
-    //            component.set('v.doingProcess','false');
-    //         }          
-    //         else if (state === "ERROR") {
-    //           component.set('v.doingProcess','false');
-    //         }
-    //     });
-    //     $A.enqueueAction(action);
-    // },
+    if (verifiedIndex < noOfaddress) {
+        helper.getpostal(component, event, helper);
+    } else {
+        document.getElementById('verifyagain').click();
+    }
+},
+
     //HIDE THE SUGGESTIONS IF HOVER IS REMOVED 
     hideSuggestion: function(component, event, helper){
         console.log('hideSuggestion');
