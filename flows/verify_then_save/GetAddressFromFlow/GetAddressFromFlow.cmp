@@ -56,226 +56,236 @@
 
                         <td style="{!val.style+';vertical-align:top'}">
 
-                            <div class="slds-grid slds-wrap slds-gutters">
+                            
+<div class="addressResponsiveContainer">
 
-                                <div class="slds-col slds-size_1-of-1 slds-large-size_6-of-12">
+    <div class="addressLayout">
 
-                                    <table style="width:100%;">
+        <!-- ADDRESS FIELDS -->
+        <div class="addressFields">
 
-                                        
-                                        <tr>
-                                            <td style="padding-top:8px;">
-                                        
-                                                <label class="slds-form-element__label">
-                                                    {!val.heading}&nbsp;Street
-                                                </label>
-                                        
-                                                <div class="streetAutocompleteContainer">
-                                        
-                                                    <input type="text"
-                                                           value="{!val.streetvalue}"
-                                                           class="slds-input"
-                                                           id="{!'s'+val.Index}"
-                                                           onkeyup="{!c.address}"
-                                                           onblur="{!c.hideSuggestion}"/>
-                                        
-                                                    <div id="streetDropdown" class="achide">
-                                        
-                                                        <div class="slds-dropdown-trigger slds-dropdown-trigger_click slds-is-open acshow">
-                                        
-                                                            <div id="streetDropdownPanel"
-                                                                 class="slds-dropdown slds-dropdown_large dropDownCss0">
-                                        
-                                                                <ul class="slds-dropdown__list"
-                                                                    role="menu"
-                                                                    aria-label="Show More">
-                                        
-                                                                    <aura:iteration items="{!v.addresses}"
-                                                                                    var="suggestion"
-                                                                                    indexVar="index">
-                                        
-                                                                        <li class="slds-dropdown__item"
-                                                                            role="presentation"
-                                                                            id="{!index}">
-                                        
-                                                                            <span class="slds-truncate accolor"
-                                                                                  onclick="{!c.callSuggestion}"
-                                                                                  title="{!suggestion.text}"
-                                                                                  id="{!index}">
-                                        
-                                                                                <aura:unescapedHtml value="{!suggestion.text}"/>
-                                        
-                                                                            </span>
-                                        
-                                                                        </li>
-                                        
-                                                                    </aura:iteration>
-                                        
-                                                                </ul>
-                                        
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                        
-                                                </div>
-                                        
-                                            </td>
-                                        </tr>
+            <table class="addressFieldsTable">
 
+                <!-- STREET -->
+                <tr>
+                    <td style="padding-top:8px;">
 
-                                        <aura:if isTrue="{!val.street2Enabled}">
-                                            <tr>
-                                                <td style="padding-top:8px;">
-                                                    <label class="slds-form-element__label">
-                                                        {!val.heading}&nbsp;Street 2
-                                                    </label>
+                        <label class="slds-form-element__label">
+                            {!val.heading}&nbsp;Street
+                        </label>
 
-                                                    <input type="text"
-                                                           value="{!val.street2value}"
-                                                           class="slds-input"
-                                                           id="{!'s2'+val.Index}"/>
-                                                </td>
-                                            </tr>
-                                        </aura:if>
+                        <div class="streetAutocompleteContainer">
 
-                                        <tr>
-                                            <td style="padding-top:8px;">
+                            <input type="text"
+                                   value="{!val.streetvalue}"
+                                   class="slds-input"
+                                   id="{!'s'+val.Index}"
+                                   onkeyup="{!c.address}"
+                                   onblur="{!c.hideSuggestion}"/>
 
-                                                <div style="float:left;width:65%;">
-                                                    <label class="slds-form-element__label">
-                                                        {!val.heading}&nbsp;City
-                                                    </label>
+                            <div id="{!'streetDropdown'+val.Index}" class="achide">
 
-                                                    <input type="text"
-                                                           value="{!val.cityvalue}"
-                                                           class="slds-input"
-                                                           id="{!'city'+val.Index}"/>
-                                                </div>
+                                <div class="slds-dropdown-trigger slds-dropdown-trigger_click slds-is-open acshow">
 
-                                                <div style="float:right;width:33%;">
-                                                    <label class="slds-form-element__label">
-                                                        {!val.heading}&nbsp;State
-                                                    </label>
+                                    <div id="{!'streetDropdownPanel'+val.Index}"
+     class="slds-dropdown slds-dropdown_large addressSuggestionPanel">
 
-                                                    <input type="text"
-                                                           value="{!val.statevalue}"
-                                                           class="slds-input"
-                                                           id="{!'state'+val.Index}"/>
-                                                </div>
+                                        <ul class="slds-dropdown__list addressSuggestionList"
+                                            role="menu"
+                                            aria-label="Show More">
 
-                                            </td>
-                                        </tr>
+                                            <aura:iteration items="{!v.addresses}"
+                                                            var="suggestion"
+                                                            indexVar="index">
 
-                                        <tr>
-                                            <td style="padding-top:8px;">
+                                                <li class="slds-dropdown__item"
+                                                    role="presentation"
+                                                    id="{!index}">
 
-                                                <div style="float:left;width:65%;">
-                                                    <label class="slds-form-element__label">
-                                                        {!val.heading}&nbsp;PostalCode
-                                                    </label>
+                                                    <span class="addressSuggestionText"
+                                                          onclick="{!c.callSuggestion}"
+                                                          title="{!suggestion.text}"
+                                                          id="{!index}">
 
-                                                    <input type="text"
-                                                           value="{!val.postalcodevalue}"
-                                                           class="slds-input"
-                                                           id="{!'zip'+val.Index}"/>
-                                                </div>
+                                                        <aura:unescapedHtml value="{!suggestion.text}"/>
 
-                                                <div style="float:right;width:33%;">
-                                                    <label class="slds-form-element__label">
-                                                        {!val.heading}&nbsp;Country
-                                                    </label>
+                                                    </span>
 
-                                                    <input type="text"
-                                                           value="{!val.countryvalue}"
-                                                           class="slds-input"
-                                                           id="{!'country'+val.Index}"/>
-                                                </div>
+                                                </li>
 
-                                            </td>
-                                        </tr>
+                                            </aura:iteration>
 
-                                        <!-- DO NOT VERIFY -->
-                                        <tr>
-                                            <td>
-                                                <div class="slds-form-element">
-                                                    <div class="slds-form-element__control">
-                                                        <div class="slds-checkbox">
-
-                                                            <input type="checkbox"
-                                                                   name="options"
-                                                                   id="{!'need'+val.Index}"
-                                                                   value="{!'need'+val.Index}"/>
-
-                                                            <label class="slds-checkbox__label"
-                                                                   for="{!'need'+val.Index}">
-
-                                                                <span class="slds-checkbox_faux"></span>
-
-                                                                <span class="slds-form-element__label">
-                                                                    Do Not Verify
-                                                                </span>
-
-                                                            </label>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </td>
-                                        </tr>
-
-                                        <tr>
-                                            <td style="padding-top:8px;">
-
-                                                <div>
-                                                    <b>Verification Status:</b>
-                                                    <span>{!val.verificationStatus}</span>
-                                                </div>
-
-                                                <aura:if isTrue="{!not(empty(val.verificationReturnCode))}">
-                                                    <div style="font-size:12px;color:#555;">
-                                                        Smarty Return Code:
-                                                        {!val.verificationReturnCode}
-                                                    </div>
-                                                </aura:if>
-
-                                                <aura:if isTrue="{!not(empty(val.verificationMessage))}">
-                                                    <div style="font-size:12px;color:#555;">
-                                                        {!val.verificationMessage}
-                                                    </div>
-                                                </aura:if>
-
-                                            </td>
-                                        </tr>
-
-                                    </table>
-
-                                </div>
-
-                                <aura:if isTrue="{!val.verificationStatus == 'Verified'}">
-
-                                    <div class="slds-col slds-size_1-of-1 slds-large-size_6-of-12"
-                                         style="padding-top:8px;">
-
-                                        <div style="border:1px solid #dddbda;
-                                                    border-radius:6px;
-                                                    overflow:hidden;
-                                                    width:100%;">
-
-                                            <iframe src="{!val.mapUrl}"
-                                                    title="Verified Address Map"
-                                                    width="100%"
-                                                    height="300"
-                                                    style="border:0;display:block;"
-                                                    loading="lazy"
-                                                    allowfullscreen="true">
-                                            </iframe>
-
-                                        </div>
+                                        </ul>
 
                                     </div>
-
-                                </aura:if>
-
+                                </div>
                             </div>
+
+                        </div>
+
+                    </td>
+                </tr>
+
+                <!-- STREET 2 -->
+                <aura:if isTrue="{!val.street2Enabled}">
+                    <tr>
+                        <td style="padding-top:8px;">
+
+                            <label class="slds-form-element__label">
+                                {!val.heading}&nbsp;Street 2
+                            </label>
+
+                            <input type="text"
+                                   value="{!val.street2value}"
+                                   class="slds-input"
+                                   id="{!'s2'+val.Index}"/>
+
+                        </td>
+                    </tr>
+                </aura:if>
+
+                <!-- CITY AND STATE -->
+                <tr>
+                    <td style="padding-top:8px;">
+
+                        <div style="float:left;width:65%;">
+                            <label class="slds-form-element__label">
+                                {!val.heading}&nbsp;City
+                            </label>
+
+                            <input type="text"
+                                   value="{!val.cityvalue}"
+                                   class="slds-input"
+                                   id="{!'city'+val.Index}"/>
+                        </div>
+
+                        <div style="float:right;width:33%;">
+                            <label class="slds-form-element__label">
+                                {!val.heading}&nbsp;State
+                            </label>
+
+                            <input type="text"
+                                   value="{!val.statevalue}"
+                                   class="slds-input"
+                                   id="{!'state'+val.Index}"/>
+                        </div>
+
+                    </td>
+                </tr>
+
+                <!-- POSTAL CODE AND COUNTRY -->
+                <tr>
+                    <td style="padding-top:8px;">
+
+                        <div style="float:left;width:65%;">
+                            <label class="slds-form-element__label">
+                                {!val.heading}&nbsp;PostalCode
+                            </label>
+
+                            <input type="text"
+                                   value="{!val.postalcodevalue}"
+                                   class="slds-input"
+                                   id="{!'zip'+val.Index}"/>
+                        </div>
+
+                        <div style="float:right;width:33%;">
+                            <label class="slds-form-element__label">
+                                {!val.heading}&nbsp;Country
+                            </label>
+
+                            <input type="text"
+                                   value="{!val.countryvalue}"
+                                   class="slds-input"
+                                   id="{!'country'+val.Index}"/>
+                        </div>
+
+                    </td>
+                </tr>
+
+                <!-- DO NOT VERIFY -->
+                <tr>
+                    <td>
+                        <div class="slds-form-element">
+                            <div class="slds-form-element__control">
+                                <div class="slds-checkbox">
+
+                                    <input type="checkbox"
+                                           name="options"
+                                           id="{!'need'+val.Index}"
+                                           value="{!'need'+val.Index}"/>
+
+                                    <label class="slds-checkbox__label"
+                                           for="{!'need'+val.Index}">
+
+                                        <span class="slds-checkbox_faux"></span>
+
+                                        <span class="slds-form-element__label">
+                                            Do Not Verify
+                                        </span>
+
+                                    </label>
+
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+
+                <!-- VERIFICATION STATUS -->
+                <tr>
+                    <td style="padding-top:8px;">
+
+                        <div>
+                            <b>Verification Status:</b>
+                            <span>{!val.verificationStatus}</span>
+                        </div>
+
+                        <aura:if isTrue="{!not(empty(val.verificationReturnCode))}">
+                            <div style="font-size:12px;color:#555;">
+                                Smarty Return Code:
+                                {!val.verificationReturnCode}
+                            </div>
+                        </aura:if>
+
+                        <aura:if isTrue="{!not(empty(val.verificationMessage))}">
+                            <div style="font-size:12px;color:#555;">
+                                {!val.verificationMessage}
+                            </div>
+                        </aura:if>
+
+                    </td>
+                </tr>
+
+            </table>
+
+        </div>
+
+        <!-- GOOGLE MAP -->
+        <aura:if isTrue="{!val.verificationStatus == 'Verified'}">
+
+            <div class="addressMap">
+
+                <div class="addressMapFrame">
+
+                    <iframe src="{!val.mapUrl}"
+                            title="Verified Address Map"
+                            width="100%"
+                            height="300"
+                            style="border:0;display:block;"
+                            loading="lazy"
+                            allowfullscreen="true">
+                    </iframe>
+
+                </div>
+
+            </div>
+
+        </aura:if>
+
+    </div>
+
+</div>
+
 
                         </td>
 
@@ -397,4 +407,5 @@
             The Address is Successfully Updated,Please Close the window.
         </div>
     </aura:if>
+
 </aura:component>
