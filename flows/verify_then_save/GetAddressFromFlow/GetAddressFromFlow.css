@@ -1,17 +1,100 @@
-.THIS .acshow{
+.THIS .acshow {
     display: block !important;
 }
-.THIS .achide{
+
+.THIS .achide {
     display: none !important;
 }
 
-.THIS .dropDownCss1{
-    margin-left: 37.2rem !important;
+/* =========================================
+   RESPONSIVE ADDRESS AND MAP LAYOUT
+   ========================================= */
+
+.THIS .addressResponsiveContainer {
+    width: 100%;
+    min-width: 0;
+    container-type: inline-size;
 }
+
+.THIS .addressLayout {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    min-width: 0;
+}
+
+.THIS .addressFields {
+    width: 100%;
+    min-width: 0;
+    flex: 0 0 100%;
+    box-sizing: border-box;
+    padding: 8px;
+}
+
+.THIS .addressFieldsTable {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.THIS .addressFieldsTable td {
+    min-width: 0;
+}
+
+.THIS .addressFieldsTable input.slds-input {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.THIS .addressMap {
+    width: 100%;
+    min-width: 0;
+    flex: 0 0 100%;
+    box-sizing: border-box;
+    padding: 8px;
+}
+
+.THIS .addressMapFrame {
+    width: 100%;
+    border: 1px solid #dddbda;
+    border-radius: 6px;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.THIS .addressMapFrame iframe {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+}
+
+/*
+   Only display fields and map side by side
+   when the component itself has enough width.
+*/
+@container (min-width: 48rem) {
+
+    .THIS .addressFields {
+        flex: 0 0 50%;
+        width: 50%;
+    }
+
+    .THIS .addressMap {
+        flex: 0 0 50%;
+        width: 50%;
+    }
+
+}
+
+/* =========================================
+   ADDRESS AUTOCOMPLETE DROPDOWN
+   ========================================= */
 
 .THIS .streetAutocompleteContainer {
     position: relative;
     width: 100%;
+    min-width: 0;
 }
 
 .THIS .streetAutocompleteContainer .slds-dropdown-trigger {
@@ -19,17 +102,66 @@
     width: 100%;
 }
 
-.THIS .streetAutocompleteContainer .dropDownCss0 {
+.THIS .addressSuggestionPanel {
     position: absolute !important;
     top: 100% !important;
     left: 0 !important;
     right: auto !important;
-    margin-left: 0 !important;
-    margin-top: 0 !important;
+
     width: 100% !important;
     min-width: 100% !important;
     max-width: 100% !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
     box-sizing: border-box !important;
     transform: none !important;
+
+    background: #ffffff !important;
+    border: 1px solid #dddbda !important;
+    border-radius: 6px !important;
+
+    overflow: hidden !important;
     z-index: 9999 !important;
+
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15) !important;
+}
+
+.THIS .addressSuggestionList {
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.THIS .addressSuggestionList .slds-dropdown__item {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    white-space: normal !important;
+}
+
+.THIS .addressSuggestionText {
+    display: block !important;
+
+    width: 100% !important;
+    max-width: 100% !important;
+
+    padding: 4px 8px !important;
+
+    white-space: normal !important;
+    overflow: visible !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+
+    text-overflow: clip !important;
+    box-sizing: border-box !important;
+
+    cursor: pointer;
+}
+
+.THIS .addressSuggestionText:hover {
+    background-color: #f3f3f3;
 }
