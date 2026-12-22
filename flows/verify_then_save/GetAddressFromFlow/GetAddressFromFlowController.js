@@ -49,10 +49,15 @@
         component.set("v.autocompleteEntries",false);
         component.set("v.search",undefined);
         component.set("v.searchtext",undefined);
-        var index=component.get('v.index'); 
-        var dropdownDiv=document.getElementById('streetDropdown');
-        dropdownDiv.classList.remove("acshow");
-        dropdownDiv.classList.add("achide");
+        var index = component.get('v.index');
+
+        var dropdownDiv =
+            document.getElementById('streetDropdown' + index);
+        
+        if (dropdownDiv) {
+            dropdownDiv.classList.remove("acshow");
+            dropdownDiv.classList.add("achide");
+        }
     },
     
     getselected : function(component, event, helper) {
@@ -70,9 +75,14 @@
         document.getElementById('zip'+index).value=addresse.zipcode;
         
         //HIDE THE DROPDOWN OPTION AFTER SELECTED
-        var dropdownDiv=document.getElementById('streetDropdown');
-        dropdownDiv.classList.remove("acshow");
-        dropdownDiv.classList.add("achide");
+        //document.getElementById('street'+index).style.display='none';
+        var dropdownDiv =
+            document.getElementById('streetDropdown' + index);
+        
+        if (dropdownDiv) {
+            dropdownDiv.classList.remove("acshow");
+            dropdownDiv.classList.add("achide");
+        }
         component.set("v.stopSubmit",false);
         
         //CLEAR THE ADDRESS OPTINS 
@@ -156,10 +166,14 @@
         }
         
         //HIDE THE DROPDOWN OPTION AFTER SELECTED
-        var dropdownDiv=document.getElementById('streetDropdown');
-        dropdownDiv.classList.remove("acshow");
-        dropdownDiv.classList.add("achide");
+        var dropdownDiv =
+        document.getElementById('streetDropdown' + index);
         
+        if (dropdownDiv) {
+            dropdownDiv.classList.remove("acshow");
+            dropdownDiv.classList.add("achide");
+        }
+
         //CLEAR THE ADDRESS OPTINS 
         var allValues=[];
         component.set('v.addresses',allValues);
@@ -181,8 +195,21 @@
         if (event.keyCode === 13) {
             event.preventDefault(); 
             var liIndex=component.get("v.liIndex");
-            if(liIndex!=undefined &&  document.getElementById(liIndex)!=undefined){
-                document.getElementById(liIndex).click();
+            var activeIndex = component.get('v.index');
+
+            var dropdownPanel = document.getElementById(
+                'streetDropdownPanel' + activeIndex
+            );
+            
+            if (liIndex !== undefined && dropdownPanel) {
+                
+                var selectedItem = dropdownPanel.querySelector(
+                    '[id="' + liIndex + '"]'
+                );
+                
+                if (selectedItem) {
+                    selectedItem.click();
+                }
             }
         }else{
             var searchInfo =component.get('v.searchInfo');
@@ -238,7 +265,7 @@
         }   
         var noOfaddress=component.get('v.TotalAddress');
         // THIS METHOD WILL RUN FOR ONCE AND THEN WILL BE STOPPED 
-        console.log(verifiedIndex);
+        console.log('verifiedIndex',verifiedIndex);
         if(verifiedIndex<noOfaddress){  
             helper.getpostal(component,event,helper);         
         }else{
